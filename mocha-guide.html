@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Mocha / Milo — The Complete Toy Poodle Dad Handbook</title>
+<style>
+:root{--bg:#fdf8f3;--ink:#2b1d12;--accent:#7a4a2b;--accent2:#c98a5b;--card:#fff;--muted:#6b5b4d;--ok:#2e7d4f;--warn:#b8531a;--bad:#b00020;--line:#e9dccb}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,Segoe UI,Inter,Helvetica,Arial,sans-serif;line-height:1.6}
+a{color:var(--accent)}
+header{background:linear-gradient(135deg,#7a4a2b,#c98a5b);color:#fff;padding:40px 24px;text-align:center}
+header h1{margin:0;font-size:2.2rem}
+header p{margin:8px 0 0;opacity:.95}
+.layout{display:grid;grid-template-columns:260px 1fr;max-width:1200px;margin:0 auto;gap:24px;padding:24px}
+nav.toc{position:sticky;top:16px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;max-height:calc(100vh - 32px);overflow:auto}
+nav.toc h3{margin:0 0 10px;font-size:.85rem;text-transform:uppercase;color:var(--muted);letter-spacing:.08em}
+nav.toc a{display:block;padding:6px 8px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:.92rem}
+nav.toc a:hover{background:#f3e7d6}
+main{min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 28px;margin-bottom:20px;scroll-margin-top:16px}
+section h2{margin-top:0;color:var(--accent);border-bottom:2px solid var(--line);padding-bottom:8px}
+section h3{color:var(--accent);margin-top:24px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:600;margin-right:6px}
+.pill.ok{background:#e6f3ec;color:var(--ok)}
+.pill.warn{background:#fdecdc;color:var(--warn)}
+.pill.bad{background:#fbe3e7;color:var(--bad)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.93rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f7eedd}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#fbf3e6;border:1px solid var(--line);border-radius:10px;padding:14px}
+.do{border-left:4px solid var(--ok)}
+.dont{border-left:4px solid var(--bad)}
+details{background:#fbf3e6;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}
+details summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.callout{background:#fff4e3;border-left:4px solid var(--accent2);padding:12px 16px;border-radius:8px;margin:14px 0}
+.callout.danger{background:#fbe3e7;border-color:var(--bad)}
+.checklist li{list-style:none;position:relative;padding-left:28px;margin:6px 0}
+.checklist li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border:2px solid var(--accent);border-radius:4px;background:#fff}
+ul.checklist{padding-left:0}
+@media (max-width:860px){.layout{grid-template-columns:1fr}nav.toc{position:static;max-height:none}.grid2{grid-template-columns:1fr}}
+footer{text-align:center;color:var(--muted);padding:30px;font-size:.85rem}
+.kbd{background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-family:monospace;font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+<h1>🐩 Mocha / Milo — The Complete Toy Poodle Dad Handbook</h1>
+<p>Everything a first-time pet parent needs · India edition · Thane → Panvel ready</p>
+</header>
+
+<div class="layout">
+<nav class="toc">
+<h3>Jump to</h3>
+<a href="#breed">1. Know Your Toy Poodle</a>
+<a href="#countdown">2. 48-Hour Countdown</a>
+<a href="#shopping">3. Shopping List</a>
+<a href="#home">4. Puppy-Proof Home</a>
+<a href="#pickup">5. Pickup Day at Oscar</a>
+<a href="#carride">6. Thane → Panvel Car Ride</a>
+<a href="#day1">7. First 24 Hours</a>
+<a href="#week1">8. First Week</a>
+<a href="#feeding">9. Feeding & Nutrition</a>
+<a href="#vaccines">10. Vaccination Schedule</a>
+<a href="#vet">11. Vet, Meds & Health</a>
+<a href="#potty">12. Potty Training</a>
+<a href="#crate">13. Crate & Sleep</a>
+<a href="#training">14. Obedience Training</a>
+<a href="#socialization">15. Socialization</a>
+<a href="#grooming">16. Grooming (Critical!)</a>
+<a href="#hygiene">17. Home Hygiene</a>
+<a href="#products">18. Safe Cleaning Products</a>
+<a href="#dosdonts">19. Dos & Don'ts</a>
+<a href="#toxic">20. Toxic Foods & Items</a>
+<a href="#emergency">21. Emergency Playbook</a>
+<a href="#milestones">22. Growth Milestones</a>
+<a href="#mumbai">23. Mumbai-Specific Tips</a>
+<a href="#mindset">24. Dad Mindset</a>
+<a href="#faq">25. FAQ</a>
+</nav>
+
+<main>
+
+<section id="breed">
+<h2>1. Know Your Toy Poodle</h2>
+<p>Toy Poodles are one of the smartest dog breeds on the planet — ranked #2 by canine psychologist Stanley Coren. They are tiny (2–3 kg adult, 24–28 cm tall), live 14–18 years, and are <strong>hypoallergenic-ish</strong> because they have hair (not fur) that grows continuously and barely sheds. That hair is the catch: it mats fast and needs serious grooming.</p>
+<table>
+<tr><th>Trait</th><th>What it means for you</th></tr>
+<tr><td>Highly intelligent</td><td>Learns commands in 5–15 reps. Gets bored & destructive without mental work.</td></tr>
+<tr><td>Velcro dog</td><td>Bonds intensely with one or two people. Prone to separation anxiety — never leave alone for &gt;4–5 hrs as adult, &lt;1 hr as puppy.</td></tr>
+<tr><td>Fragile bones</td><td>Jumps off sofa = broken leg. Patellar luxation common. No high furniture access early on.</td></tr>
+<tr><td>Hypoglycemia risk</td><td>Toy breeds under 4 months can crash blood sugar. Frequent small meals, never skip.</td></tr>
+<tr><td>Dental issues</td><td>Tiny jaw = crowded teeth. Daily brushing from week one.</td></tr>
+<tr><td>Coat that never stops growing</td><td>Pro grooming every 4–6 weeks for life. Brushing every 1–2 days.</td></tr>
+<tr><td>Vocal</td><td>Will bark at the doorbell, the lift, the maid. Train "quiet" early.</td></tr>
+<tr><td>Sensitive temperament</td><td>Never yell or hit. They shut down. Positive reinforcement only.</td></tr>
+</table>
+<div class="callout">Mocha will likely come home at <strong>8–10 weeks old, weighing 700g–1.2 kg</strong>. He is a baby. Treat him like a newborn for the first month.</div>
+</section>
+
+<section id="countdown">
+<h2>2. The 48-Hour Countdown</h2>
+<h3>Day -2 (Today)</h3>
+<ul class="checklist">
+<li>Order/buy everything on the Shopping List (section 3)</li>
+<li>Identify a vet within 15 min of home — call & save number</li>
+<li>Identify a 24×7 emergency vet in Navi Mumbai (DCC Animal Hospital, CGS Hospital Juhu, Wiggles, etc.)</li>
+<li>Ask Oscar Pet World: exact DOB, current food brand & quantity, last deworming date, last vaccine + which one, parents' health, vet records</li>
+<li>Request a small bag of his current food + a piece of bedding/cloth with his litter's smell</li>
+<li>Decide the "puppy zone" room at home (kitchen-adjacent, tiled, not bedroom on night 1)</li>
+<li>Wash all new bedding & bowls in mild soap, rinse twice</li>
+</ul>
+<h3>Day -1 (Tomorrow)</h3>
+<ul class="checklist">
+<li>Puppy-proof the house (section 4) — get on hands and knees, eye-level check</li>
+<li>Set up crate, pen, pee pads, water bowl in puppy zone</li>
+<li>Charge phone, keep car fuelled, plan route Thane → Panvel avoiding peak traffic</li>
+<li>Buy bottled water (don't give him tap on day 1)</li>
+<li>Trim your nails 🙂 and tie hair back — you'll be holding him a lot</li>
+<li>Inform family: NO loud noises, NO crowding, NO passing him around on day 1</li>
+</ul>
+<h3>Day 0 (Pickup day)</h3>
+<ul class="checklist">
+<li>Pickup early morning — cooler, less traffic, full day to settle</li>
+<li>Carry: carrier, soft towel, pee pads, water bottle, small bowl, paper towels, wet wipes (fragrance-free), his current food, treats, garbage bag, vet records folder</li>
+<li>Don't feed him a big meal right before the drive — small portion 2 hrs prior</li>
+</ul>
+</section>
+
+<section id="shopping">
+<h2>3. The Complete Shopping List</h2>
+<h3>Must-have before he arrives</h3>
+<table>
+<tr><th>Item</th><th>What to buy</th><th>Notes</th></tr>
+<tr><td>Crate</td><td>Wire crate with divider, 24"</td><td>Divider lets you shrink it as he grows. Crate = den, not punishment.</td></tr>
+<tr><td>Playpen / X-pen</td><td>8-panel metal pen, 24" tall</td><td>Creates safe puppy zone when unsupervised</td></tr>
+<tr><td>Bed</td><td>Small washable bolster bed</td><td>2 of them — one always in wash</td></tr>
+<tr><td>Food bowl</td><td>Stainless steel, shallow, small</td><td>Plastic causes chin acne</td></tr>
+<tr><td>Water bowl</td><td>Stainless or ceramic, heavy base</td><td>Refresh 2× daily</td></tr>
+<tr><td>Puppy food</td><td>Same brand Oscar uses, then transition</td><td>Royal Canin Mini Starter / X-Small Puppy is gold standard for toy breeds in India</td></tr>
+<tr><td>Treats</td><td>Tiny soft training treats</td><td>JerHigh, Pedigree Markies (broken small), boiled chicken</td></tr>
+<tr><td>Pee pads</td><td>Pack of 50, 60×60 cm</td><td>Drools, Pets Empire, Heads Up For Tails</td></tr>
+<tr><td>Enzymatic cleaner</td><td>Bayer Drools Pet Stain Remover or Nature's Miracle</td><td>NEVER use phenyl/Dettol — breaks down ammonia smell so he doesn't re-pee there</td></tr>
+<tr><td>Collar + ID tag</td><td>Soft nylon, adjustable XS</td><td>Engrave name + your phone</td></tr>
+<tr><td>Harness</td><td>Soft H-harness XS</td><td>Never attach leash to collar on toy breeds — collapses trachea</td></tr>
+<tr><td>Leash</td><td>1.2 m flat, light</td><td>No retractable for puppies</td></tr>
+<tr><td>Carrier</td><td>Soft-sided airline carrier OR hard carrier with seatbelt slot</td><td>For the drive home & vet visits</td></tr>
+<tr><td>Toys</td><td>Kong Puppy XS, soft plush, rope, snuffle mat, lick mat</td><td>5–6 different textures. Rotate weekly.</td></tr>
+<tr><td>Brush + comb</td><td>Slicker brush (small) + steel comb + de-matting comb</td><td>Chris Christensen or Show Tech if budget allows</td></tr>
+<tr><td>Shampoo</td><td>Tropiclean Puppy or Earthbath</td><td>Tearless, pH balanced for dogs (7.5). Human shampoo destroys their skin.</td></tr>
+<tr><td>Toothbrush + paste</td><td>Finger brush + Virbac C.E.T. enzymatic paste</td><td>Human toothpaste = poison (xylitol/fluoride)</td></tr>
+<tr><td>Nail clipper</td><td>Small guillotine or scissor type + styptic powder</td><td>Trim every 2 weeks</td></tr>
+<tr><td>Ear cleaner</td><td>Virbac Epi-Otic or Petben</td><td>Poodles get ear infections; hair grows inside the ear canal</td></tr>
+<tr><td>Eye wipes</td><td>Tropiclean tear stain wipes</td><td>Tear staining is a poodle thing</td></tr>
+<tr><td>Poop bags</td><td>Biodegradable roll</td><td>Always carry on walks, even in society</td></tr>
+<tr><td>First aid kit</td><td>Cotton, saline, betadine, blunt scissors, tick remover, digital thermometer, tweezers</td><td>Normal puppy temp 38.3–39.2°C</td></tr>
+</table>
+<h3>Nice-to-have (week 2 onwards)</h3>
+<ul>
+<li>Car safety harness or booster seat</li>
+<li>Cooling mat (Mumbai summer is brutal)</li>
+<li>Raincoat (monsoon)</li>
+<li>Pet stroller (until vaccinations are done — lets him see the world without paws on the ground)</li>
+<li>Camera with audio (Mi/Tapo) to watch him when alone</li>
+<li>Lick mat for bath/grooming distraction</li>
+</ul>
+</section>
+
+<section id="home">
+<h2>4. Puppy-Proof Your Home</h2>
+<p>Get on the floor. Crawl through every room. If a toddler could touch it, Mocha can chew it.</p>
+<div class="grid2">
+<div class="card dont"><strong>Remove / hide</strong>
+<ul>
+<li>All loose wires (cable protectors or tape to wall)</li>
+<li>Phone chargers, earphones</li>
+<li>Shoes, slippers, socks (suffocation + choking)</li>
+<li>Houseplants — many are toxic (see section 20)</li>
+<li>Loose rugs he can pee on / trip on</li>
+<li>Coins, hair ties, rubber bands, safety pins</li>
+<li>Medicines, supplements, perfumes — top shelf</li>
+<li>Phenyl, Dettol, harpic — locked cabinet</li>
+<li>Garbage bins — get pedal/closed lid</li>
+<li>Dangling curtain cords</li>
+</ul>
+</div>
+<div class="card do"><strong>Set up</strong>
+<ul>
+<li>Puppy zone: tiled area, easy to clean, with crate + pen + pads + water + toys</li>
+<li>Baby gates at staircases & balcony — <strong>balconies are #1 killer of toy breeds in Mumbai high-rises</strong>. Mesh the railings.</li>
+<li>Non-slip mats on slippery tile/marble (saves knees and patellas)</li>
+<li>One designated potty corner with pee pad</li>
+<li>Soft lighting in puppy zone for night 1–3 (no pitch dark)</li>
+<li>White noise / soft music for night sleep</li>
+</ul>
+</div>
+</div>
+<div class="callout danger"><strong>Balcony rule:</strong> Toy poodles can squeeze through 4-inch gaps. Either fully mesh the balcony or it is OFF LIMITS forever. People lose puppies this way every month in Mumbai.</div>
+</section>
+
+<section id="pickup">
+<h2>5. Pickup Day at Oscar Pet World, Thane</h2>
+<h3>Documents to collect</h3>
+<ul class="checklist">
+<li>Vaccination card with vet stamp (DHPPi+L given? Date?)</li>
+<li>Deworming record (date + medicine name)</li>
+<li>Microchip number (if any)</li>
+<li>Pedigree / KCI papers if applicable</li>
+<li>Health certificate signed by vet</li>
+<li>Sale receipt with breed, DOB, sex, color</li>
+<li>Current food brand, exact quantity, feeding times</li>
+<li>Parents' photos / health history</li>
+</ul>
+<h3>Quick health check before paying</h3>
+<ul>
+<li>Eyes: bright, clear, no discharge</li>
+<li>Nose: cool, slightly moist, no crust</li>
+<li>Ears: clean inside, no dark wax, no smell</li>
+<li>Gums: pink (not pale, not blue)</li>
+<li>Belly: soft, no bulge near belly button (umbilical hernia)</li>
+<li>Bum: clean, no diarrhoea staining</li>
+<li>Coat: no bald patches, no flakes, no crawling things</li>
+<li>Walks normally, no limp</li>
+<li>Alert and curious — not lethargic or trembling</li>
+<li>Ask to see him eat & drink in front of you</li>
+</ul>
+<div class="callout warn">Red flags = walk away or insist on a fresh vet exam: pot belly, hiccup-cough, runny nose, diarrhoea, refuses food, bald spots. Parvo & distemper are killers in Indian pet shops — don't ignore.</div>
+</section>
+
+<section id="carride">
+<h2>6. The Drive: Thane → Panvel</h2>
+<p>~45 km, 1.5–2 hrs depending on traffic. First car ride of his life. Be the calm one.</p>
+<ol>
+<li>Line carrier with pee pad + soft towel that smells of his litter (the cloth you got from Oscar).</li>
+<li>Place carrier on the back seat floor or strapped on the seat — NOT your lap (airbag, sudden brake = death).</li>
+<li>One adult sits next to the carrier, hand inside if he is panicking, voice low and slow.</li>
+<li>AC on, vents not blowing on him, ~24°C.</li>
+<li>Drive smooth — no sudden brakes, no horn near him.</li>
+<li>Don't feed during the drive. Tiny sip of water if it's a long stop.</li>
+<li>Expect: whining, shivering, possible vomit, possible pee/poop. Don't scold. Clean & comfort.</li>
+<li>One stop midway, let him out IN the carrier on grass (don't put paws on public ground until vaccinated). Offer water.</li>
+<li>Don't show him to strangers at toll plazas. Keep zipped.</li>
+<li>Take a video of him sleeping — you'll cry looking at it in a year.</li>
+</ol>
+</section>
+
+<section id="day1">
+<h2>7. The First 24 Hours at Home</h2>
+<h3>Hour 0: Arrival</h3>
+<ul>
+<li>Carry him straight to the puppy zone. Skip the grand tour.</li>
+<li>Place him on a pee pad first — odds are he'll go.</li>
+<li>Offer water (filtered or bottled). Small portion of his current food after 30 min if he wants.</li>
+<li>Let him explore the pen on his own. Sit on the floor. Don't pick him up constantly.</li>
+<li>Family members: one at a time, sit low, let him approach. NO kids screaming, NO selfies in his face.</li>
+</ul>
+<h3>Hours 1–6</h3>
+<ul>
+<li>Sleep / explore / sleep / pee / sleep. Puppies sleep 18–20 hrs/day. Let him.</li>
+<li>Take him to the pee pad every 45 min, after every nap, after every meal, after every play burst.</li>
+<li>Treat + "good potty!" the instant he goes on the pad.</li>
+</ul>
+<h3>Night 1 — the hard one</h3>
+<ul>
+<li>He WILL cry. He just lost his mum and siblings. Don't punish him, don't ignore him completely.</li>
+<li>Best setup: crate next to your bed, hand dangling near it. He smells you, feels safe, you sleep.</li>
+<li>OR sleep on a mattress on the floor in the puppy zone for the first 2–3 nights.</li>
+<li>Set alarm at 3 am for a potty break the first week — toy puppies cannot hold it 6 hours.</li>
+<li>Ticking clock wrapped in towel + warm (not hot) water bottle simulates littermates' heartbeat & warmth.</li>
+</ul>
+<div class="callout">It is normal to feel "what have I done" at 2 am on night one. It is called puppy blues. It passes in a week.</div>
+</section>
+
+<section id="week1">
+<h2>8. The First Week</h2>
+<table>
+<tr><th>Day</th><th>Focus</th></tr>
+<tr><td>Day 1</td><td>Settle, sleep, pee pad. No visitors. No bath.</td></tr>
+<tr><td>Day 2</td><td>Same routine. Introduce his name softly. Start hand-feeding kibble = bonding + bite inhibition.</td></tr>
+<tr><td>Day 3</td><td>First vet visit (general check, weight, deworming if due). Carry him in & out, paws off floor.</td></tr>
+<tr><td>Day 4</td><td>Begin "sit" using a treat lure. 2-min sessions, 3× a day.</td></tr>
+<tr><td>Day 5</td><td>Introduce crate game: treat inside, door open. Never force.</td></tr>
+<tr><td>Day 6</td><td>First gentle brush session — 2 min, ending with treat.</td></tr>
+<tr><td>Day 7</td><td>Weigh him. Note routine that works. Celebrate — you survived week 1.</td></tr>
+</table>
+</section>
+
+<section id="feeding">
+<h2>9. Feeding & Nutrition</h2>
+<h3>Food: which one</h3>
+<p>Best for toy poodle puppies in India (in order of preference):</p>
+<ol>
+<li><strong>Royal Canin X-Small Puppy</strong> — engineered for toy breeds, tiny kibble, easy to chew</li>
+<li>Royal Canin Mini Starter (under 2 months, can be soaked into mush)</li>
+<li>Hill's Science Plan Puppy Small &amp; Mini</li>
+<li>Farmina N&amp;D Puppy Mini</li>
+<li>Orijen Puppy Small (premium)</li>
+</ol>
+<p>Avoid: Pedigree, Drools (low quality grain fillers), home food only diets without a vet nutritionist, raw diets in the first year.</p>
+
+<h3>Transition rule</h3>
+<p>Never switch food cold turkey. 7-day transition:</p>
+<table>
+<tr><th>Day</th><th>Old food</th><th>New food</th></tr>
+<tr><td>1–2</td><td>75%</td><td>25%</td></tr>
+<tr><td>3–4</td><td>50%</td><td>50%</td></tr>
+<tr><td>5–6</td><td>25%</td><td>75%</td></tr>
+<tr><td>7</td><td>0%</td><td>100%</td></tr>
+</table>
+
+<h3>How much, how often</h3>
+<table>
+<tr><th>Age</th><th>Meals/day</th><th>Notes</th></tr>
+<tr><td>8–12 weeks</td><td>4</td><td>Soaked kibble in warm water for 10 min. Hypoglycemia risk — never skip. Add 1 drop of Nutri-Cal/Tonicpet if lethargic.</td></tr>
+<tr><td>3–6 months</td><td>3</td><td>Slowly stop soaking by month 4</td></tr>
+<tr><td>6–12 months</td><td>2–3</td><td>Switch to adult food at 10–12 months</td></tr>
+<tr><td>Adult</td><td>2</td><td>Roughly 50–80 g/day total — read packet</td></tr>
+</table>
+
+<h3>Water</h3>
+<p>Filtered/RO water only for the first 6 months. Always available. Wash bowl with soap daily — bacteria build-up causes chin acne and tummy upset.</p>
+
+<h3>Treats &amp; human food</h3>
+<p>Treats = max 10% of daily calories. Safe human foods in tiny amounts: boiled chicken (no salt, no masala), boiled egg, plain curd, paneer cube, carrot, cucumber, apple (no seeds), watermelon (no seeds), banana, blueberry, plain boiled rice, pumpkin. See toxic list (section 20) for what kills.</p>
+</section>
+
+<section id="vaccines">
+<h2>10. Vaccination Schedule (India)</h2>
+<table>
+<tr><th>Age</th><th>Vaccine</th><th>What it protects against</th></tr>
+<tr><td>6 weeks</td><td>DHPPi (1st)</td><td>Distemper, Hepatitis, Parvo, Parainfluenza</td></tr>
+<tr><td>9 weeks</td><td>DHPPi + L (2nd) — "9-in-1"</td><td>Above + Leptospirosis</td></tr>
+<tr><td>12 weeks</td><td>DHPPi + L (3rd) booster</td><td>Same</td></tr>
+<tr><td>12–14 weeks</td><td>Anti-Rabies (1st)</td><td>Rabies — legally required in India</td></tr>
+<tr><td>16 weeks</td><td>Rabies booster (optional, vet's call)</td><td>—</td></tr>
+<tr><td>6 months</td><td>KC (Kennel Cough) — Bordetella</td><td>If you'll board / daycare</td></tr>
+<tr><td>Annually</td><td>DHPPi+L + Rabies boosters</td><td>For life</td></tr>
+</table>
+<h3>Deworming</h3>
+<p>Every 15 days from birth till 3 months → monthly till 6 months → every 3 months for life. Common: <em>Drontal Puppy Suspension</em> or <em>Kiwof Plus</em>. Vet decides.</p>
+<h3>Tick &amp; flea prevention</h3>
+<p>Start at 8 weeks. <strong>Bravecto Spot-On for very small dogs</strong> (every 3 months) or <strong>NexGard Spectra</strong> chew (monthly, also handles intestinal worms &amp; heartworm). Never use Frontline-Tick &amp; Flea soaps from local shops on toy breeds — overdose risk.</p>
+<div class="callout danger">DO NOT take him outside on the ground, to parks, to pet stores, or near other unvaccinated dogs until <strong>10–14 days after his 3rd DHPPi+L booster</strong> (~16 weeks). Carry him for outings before that. Parvo lives in soil for a year and kills puppies in 48 hours.</div>
+</section>
+
+<section id="vet">
+<h2>11. Vet, Meds &amp; Health</h2>
+<h3>Choosing a vet</h3>
+<ul>
+<li>Within 15 minutes from home</li>
+<li>Has separate sick &amp; healthy waiting areas</li>
+<li>Familiar with toy breeds</li>
+<li>Open weekends</li>
+<li>Read Google reviews + ask local poodle owners on Reddit r/IndianDogs or Facebook "Toy Poodles India"</li>
+</ul>
+
+<h3>Medicines to keep at home (with vet's blessing)</h3>
+<table>
+<tr><th>Medicine</th><th>For</th><th>Notes</th></tr>
+<tr><td>Nutri-Cal / Tonicpet H</td><td>Hypoglycemia, low energy</td><td>1 drop on gums if shaky/weak. Lifesaver for toy breeds.</td></tr>
+<tr><td>Drools/Drontal puppy</td><td>Deworming</td><td>Per vet schedule</td></tr>
+<tr><td>Vetri Probiotic / Provibac</td><td>Loose stool, post-deworming</td><td>—</td></tr>
+<tr><td>Saline + Betadine</td><td>Wound cleaning</td><td>Never use Dettol on dogs</td></tr>
+<tr><td>Digital thermometer</td><td>Rectal temp</td><td>Normal: 38.3–39.2°C. Above 39.5 = vet now.</td></tr>
+<tr><td>Himalaya Erina-EP powder</td><td>Tick / flea spot dust</td><td>Backup only — Bravecto/NexGard primary</td></tr>
+</table>
+<h3>Common toy poodle health issues to watch for life</h3>
+<ul>
+<li><strong>Patellar luxation</strong> — kneecap slips. Don't let him jump off sofa.</li>
+<li><strong>Hypoglycemia</strong> — blood sugar crash &lt;4 months. Frequent meals.</li>
+<li><strong>Tracheal collapse</strong> — never use neck collar, only harness.</li>
+<li><strong>Dental disease</strong> — daily brushing.</li>
+<li><strong>Ear infections</strong> — pluck/trim ear hair, clean weekly.</li>
+<li><strong>PRA &amp; cataracts</strong> — annual eye check after age 5.</li>
+<li><strong>Legg-Calvé-Perthes</strong> — hip joint disease. Limping puppy = vet immediately.</li>
+</ul>
+</section>
+
+<section id="potty">
+<h2>12. Potty Training</h2>
+<h3>The golden rule</h3>
+<p>Puppies pee every 1–2 hours and poop after every meal. They CAN'T hold it. Set a timer.</p>
+<h3>Method (pad → outdoor)</h3>
+<ol>
+<li>Place 1 pee pad in his potty corner. Confine him to a small area (pen) so he can't have accidents elsewhere.</li>
+<li>Carry him to the pad: after waking, after eating, after playing, every 45–60 min otherwise.</li>
+<li>Use a cue word: "go potty" or "su-su". Same word every time.</li>
+<li>Instant treat + happy voice the second he finishes. Within 1 second.</li>
+<li>If he pees off-pad: silently clean with enzymatic cleaner. Do NOT rub his nose in it. That destroys trust and teaches him to hide pee.</li>
+<li>Slowly move the pad closer to the door over 2 weeks.</li>
+<li>After full vaccination, take him outside on leash to the same spot. Same cue word. Same treat.</li>
+<li>Expect 4–6 months for reliable house training. Toy breeds take longer because tiny bladder.</li>
+</ol>
+<div class="callout">If he has 3 accidents in a row in the same off-pad spot, that spot now smells like a toilet to him. Soak with enzymatic cleaner, block access for a week.</div>
+</section>
+
+<section id="crate">
+<h2>13. Crate &amp; Sleep Training</h2>
+<p>Crate is not jail — it's his bedroom. Done right, he'll walk in voluntarily for naps for the rest of his life.</p>
+<ol>
+<li>Crate door open. Toss treats inside. Let him walk in &amp; out freely for 2 days.</li>
+<li>Feed his meals inside the crate, door still open.</li>
+<li>Close door for 10 seconds while he eats. Open. Repeat, building to 1 min, 5 min, 30 min.</li>
+<li>Add a cue: "crate" or "bed". Treat when he enters.</li>
+<li>Cover 3 sides with a light cloth — den feeling.</li>
+<li>NEVER use crate as punishment. NEVER let kids poke him in there.</li>
+<li>Max crate time by age (when awake): 8–10 wk = 30–60 min. 11–14 wk = 1–3 hr. 15–16 wk = 3–4 hr. Adult = 4–5 hr.</li>
+</ol>
+<h3>Sleep schedule</h3>
+<p>Puppies sleep 18–20 hours. Wake → potty → eat → potty → 15 min play → potty → 1–2 hr nap. Repeat. Overtired puppies bite, cry, and have accidents — like babies.</p>
+</section>
+
+<section id="training">
+<h2>14. Obedience Training</h2>
+<p>Toy poodles learn FAST. Use this advantage. Rules: positive reinforcement only, 2–5 min sessions, 3–5× a day, end on a win.</p>
+<h3>Order to teach</h3>
+<table>
+<tr><th>Week</th><th>Command</th><th>How</th></tr>
+<tr><td>1–2</td><td>Name recognition</td><td>Say name, treat when he looks. 20 reps a day.</td></tr>
+<tr><td>2</td><td>Sit</td><td>Treat over nose → back over head → bum drops → treat + "sit"</td></tr>
+<tr><td>3</td><td>Come</td><td>Squat low, open arms, "Mocha come!", treat party. Never punish after a recall.</td></tr>
+<tr><td>3</td><td>Down</td><td>Treat from sit → lower to floor → slide forward → "down"</td></tr>
+<tr><td>4</td><td>Stay</td><td>Sit → palm out → 2 sec → treat. Build slowly.</td></tr>
+<tr><td>4–5</td><td>Leave it</td><td>Treat in closed fist → ignore → mark "yes" + better treat from other hand</td></tr>
+<tr><td>5</td><td>Drop it</td><td>Trade his toy for a higher value treat</td></tr>
+<tr><td>6+</td><td>Heel, place, quiet, settle</td><td>Same lure-mark-reward formula</td></tr>
+</table>
+<h3>Bite inhibition</h3>
+<p>Puppy teeth hurt. When he bites you, yelp loud "OUCH" and freeze for 10 sec. Redirect to a toy. Never smack, never hold his mouth shut, never alpha-roll. He'll outgrow biting by 5–6 months if you're consistent.</p>
+<h3>Resources</h3>
+<ul>
+<li>YouTube: Kikopup (Emily Larlham), Zak George, McCann Dogs, Dogo App</li>
+<li>Books: "Don't Shoot the Dog" — Karen Pryor; "The Power of Positive Dog Training" — Pat Miller</li>
+<li>Avoid: any trainer who uses choke chains, prong collars, e-collars, or "alpha/dominance" theory. That's 1970s nonsense and toy poodles will shut down for life.</li>
+</ul>
+</section>
+
+<section id="socialization">
+<h2>15. Socialization (the most important thing in months 2–4)</h2>
+<p>The window between 8 and 16 weeks shapes his entire personality. Miss it = anxious adult dog. The trick: socialise <em>without putting paws on the ground</em> until vaccinated.</p>
+<h3>Socialisation checklist (carry him for these)</h3>
+<ul class="checklist">
+<li>10 different friendly people (men, women, kids, beards, glasses, hats, uniforms)</li>
+<li>5 different vaccinated friendly adult dogs (in their home only, not parks)</li>
+<li>Sounds: doorbell, mixer, vacuum, pressure cooker, traffic, fireworks (YouTube playlist on low)</li>
+<li>Surfaces: tile, carpet, grass (in your arms), wood, mat, towel, mirror</li>
+<li>Car rides — short, fun, end with a treat</li>
+<li>Lift rides (carried)</li>
+<li>Vet visits that are NOT for shots — just walk in, treat, walk out (happy vet visits)</li>
+<li>Handling: paws, ears, mouth, tail, belly — every day for 30 sec, treat after</li>
+</ul>
+<div class="callout">A toy poodle that meets 100 friendly humans before 16 weeks becomes a confident dog. One that doesn't becomes a barker.</div>
+</section>
+
+<section id="grooming">
+<h2>16. Grooming — non-negotiable for poodles</h2>
+<p>This is the #1 thing first-time poodle parents underestimate. That curly hair mats into solid felt in days if you don't brush.</p>
+<h3>Daily</h3>
+<ul>
+<li>Brush 2–5 minutes with slicker, then steel comb to check for mats</li>
+<li>Wipe eyes with damp cotton (tear staining)</li>
+<li>Brush teeth (or every other day minimum)</li>
+</ul>
+<h3>Weekly</h3>
+<ul>
+<li>Check &amp; clean ears with Epi-Otic. Pluck loose ear hair gently.</li>
+<li>Wipe paws after every walk (Mumbai roads = filth)</li>
+<li>Inspect for ticks especially in monsoon</li>
+</ul>
+<h3>Every 2 weeks</h3>
+<ul>
+<li>Nail trim — just the tip, avoid the pink quick. Styptic powder ready.</li>
+<li>Sanitary trim around bum &amp; paw pads if you can</li>
+</ul>
+<h3>Every 3–4 weeks</h3>
+<ul>
+<li>Bath at home with Tropiclean. Lukewarm water, lick mat with peanut butter (xylitol-free!) on the wall to distract. Dry FULLY with towel + low-heat dryer — damp poodle coat = skin infection.</li>
+</ul>
+<h3>Every 4–6 weeks</h3>
+<ul>
+<li><strong>Professional grooming</strong> — full bath, blowout, haircut, nail grind, ear pluck, sanitary trim, anal gland expression. Budget ₹1200–2500 in Mumbai. Try Captain Zack, Pawsh, Heads Up For Tails Spa, or a mobile groomer.</li>
+<li>Ask for "puppy cut" — short and even, low maintenance for the first year. Save the fancy continental clip for shows.</li>
+</ul>
+<h3>First grooming visit</h3>
+<p>Wait until 12 weeks AND 1 week after final vaccine. First visit = "happy visit" only — let him sniff the salon, get treats, no clipper. Real cut at week 14–16.</p>
+</section>
+
+<section id="hygiene">
+<h2>17. Home Hygiene</h2>
+<h3>Mopping &amp; cleaning floors</h3>
+<p><strong>Yes, mop daily</strong> in the puppy zone — but with the right thing. NEVER use phenyl, Lizol, Dettol, or any pine/citrus cleaner. They are toxic to dogs even after drying. They contain phenols that toy breeds metabolise very slowly = liver damage.</p>
+<p>Safe mopping options:</p>
+<ul>
+<li>Plain hot water + a few drops of unscented dish soap</li>
+<li>White vinegar + water (1:4) — kills bacteria, safe, dries odourless</li>
+<li>Pet-safe floor cleaners: <em>Captain Zack Floor Cleaner</em>, <em>Drools Floor Cleaner</em>, <em>Petben Disinfectant</em>, <em>Wiggles Floor Cleaner</em></li>
+<li>Always let floor dry fully before letting him walk on it</li>
+</ul>
+<h3>Laundry</h3>
+<p>Wash his bedding, towels, soft toys weekly in fragrance-free detergent. Skip fabric softener — irritates skin and the smell confuses him.</p>
+<h3>Air fresheners, incense, candles, diffusers</h3>
+<p>STOP using them. Essential oils (tea tree, eucalyptus, citrus, pine, cinnamon, ylang-ylang, peppermint) are toxic to dogs. Plug-ins and incense damage tiny puppy lungs. Open windows instead.</p>
+<h3>Do you need to change everyday products?</h3>
+<table>
+<tr><th>Product</th><th>Verdict</th></tr>
+<tr><td>Phenyl/Lizol/Dettol floor cleaner</td><td>REPLACE — toxic</td></tr>
+<tr><td>Air fresheners, room sprays, incense</td><td>STOP using</td></tr>
+<tr><td>Mosquito coils &amp; liquidators</td><td>STOP near him — pyrethroid toxicity. Use mesh windows.</td></tr>
+<tr><td>Bathroom cleaners (Harpic etc.)</td><td>Keep but lock cabinet. Close toilet lid always.</td></tr>
+<tr><td>Detergent</td><td>Switch his laundry to fragrance-free; yours can stay</td></tr>
+<tr><td>Hand sanitizer</td><td>Don't let him lick your hands right after</td></tr>
+<tr><td>Cooking oils, ghee</td><td>Fine</td></tr>
+<tr><td>Garbage bags</td><td>Move bins behind closed doors</td></tr>
+<tr><td>Doormats</td><td>Wash often — he'll lie on them</td></tr>
+</table>
+</section>
+
+<section id="products">
+<h2>18. Safe Cleaning Products Quick Reference</h2>
+<div class="grid2">
+<div class="card do"><strong>SAFE</strong>
+<ul>
+<li>White vinegar diluted</li>
+<li>Baking soda</li>
+<li>Plain hot water</li>
+<li>Unscented dish soap (Pril/Vim plain)</li>
+<li>Captain Zack / Drools / Wiggles pet floor cleaners</li>
+<li>Hydrogen peroxide 3% (spot stains, dilute)</li>
+<li>Enzymatic urine cleaners (Drools, Nature's Miracle)</li>
+</ul>
+</div>
+<div class="card dont"><strong>TOXIC — never near him</strong>
+<ul>
+<li>Phenyl, Lizol, any phenol cleaner</li>
+<li>Dettol (chloroxylenol)</li>
+<li>Pine-Sol, Mr Muscle pine</li>
+<li>Bleach (unless rinsed well)</li>
+<li>Ammonia-based glass cleaners</li>
+<li>Tea tree, eucalyptus, citrus essential oils</li>
+<li>Mothballs (naphthalene)</li>
+<li>Mosquito coils, repellent liquids</li>
+<li>Rat poison, cockroach gel</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="dosdonts">
+<h2>19. The Big Dos &amp; Don'ts</h2>
+<div class="grid2">
+<div class="card do"><strong>DO</strong>
+<ul>
+<li>Use his name only with positive things</li>
+<li>Pick him up by supporting chest AND bum</li>
+<li>Carry him up/down stairs for the first 4 months</li>
+<li>Keep meals at consistent times</li>
+<li>Reward calm behaviour (not just tricks)</li>
+<li>Let him sleep when he sleeps</li>
+<li>Brush teeth daily</li>
+<li>Crate train</li>
+<li>Socialise relentlessly weeks 8–16</li>
+<li>Carry treats in your pocket always</li>
+<li>Keep him on a harness — never collar-only</li>
+<li>Take photos — first year is gone in a blink</li>
+</ul>
+</div>
+<div class="card dont"><strong>DON'T</strong>
+<ul>
+<li>Yell, hit, smack with newspaper, or rub nose in pee</li>
+<li>Let him jump off sofas, beds, stairs</li>
+<li>Use a neck collar to attach a leash</li>
+<li>Walk him on the ground before full vaccination</li>
+<li>Bathe in week 1</li>
+<li>Feed milk (causes diarrhoea — they're lactose intolerant after weaning)</li>
+<li>Give bones (cooked = splinter, raw chicken = salmonella for tiny puppy)</li>
+<li>Leave him alone &gt;1 hr in week 1, &gt;3 hr at 3 months, &gt;5 hr as adult</li>
+<li>Pass him around to a crowd</li>
+<li>Let kids carry him without supervision</li>
+<li>Force him to socialise if he's scared — let him approach</li>
+<li>Use a retractable leash</li>
+<li>Feed table scraps from your plate (creates a beggar)</li>
+<li>Skip vet visits because he "looks fine"</li>
+<li>Leave the balcony door open — EVER</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="toxic">
+<h2>20. Toxic Foods, Plants &amp; Items</h2>
+<h3>Foods that can KILL him</h3>
+<ul>
+<li><strong>Chocolate</strong> — even a small piece for a 1 kg dog is lethal</li>
+<li><strong>Grapes &amp; raisins</strong> — kidney failure, no safe dose known</li>
+<li><strong>Onion, garlic, leek, shallot</strong> — destroys red blood cells (so most Indian curries are out)</li>
+<li><strong>Xylitol</strong> — sugar-free gum, mints, peanut butter, some toothpastes. Causes liver failure within hours.</li>
+<li><strong>Macadamia nuts</strong></li>
+<li><strong>Avocado</strong></li>
+<li><strong>Caffeine</strong> — coffee, tea, energy drinks</li>
+<li><strong>Alcohol</strong> — including bread dough</li>
+<li><strong>Cooked bones</strong> — splinter</li>
+<li><strong>Raw potato, raw onion</strong></li>
+<li><strong>Salt &amp; spicy food</strong></li>
+<li><strong>Milk &amp; ice cream</strong> — diarrhoea</li>
+<li><strong>Mushrooms</strong> — wild ones</li>
+<li><strong>Nutmeg, cinnamon (large amounts)</strong></li>
+</ul>
+<h3>Toxic houseplants common in India</h3>
+<ul>
+<li>Money plant (Pothos) — mouth burn, vomiting</li>
+<li>Lily — fatal kidney damage</li>
+<li>Aloe vera</li>
+<li>Sago palm — fatal liver failure</li>
+<li>Snake plant</li>
+<li>Areca / Kentia palm — generally safe</li>
+<li>Tulsi — safe</li>
+<li>Spider plant — safe</li>
+<li>Boston fern — safe</li>
+</ul>
+<h3>Other dangers</h3>
+<ul>
+<li>Naphthalene balls in cupboards</li>
+<li>Rat poison &amp; cockroach gel — trapped behind appliances</li>
+<li>Hair ties, rubber bands, coins — surgery if swallowed</li>
+<li>Open dishwashers, washing machines — they climb in</li>
+<li>Electric wires</li>
+<li>Hot ironing, hot tava</li>
+</ul>
+</section>
+
+<section id="emergency">
+<h2>21. Emergency Playbook — print this</h2>
+<h3>Call vet IMMEDIATELY if:</h3>
+<ul>
+<li>Vomiting more than twice in an hour, or with blood</li>
+<li>Diarrhoea with blood or "raspberry jam" look (parvo)</li>
+<li>Refuses food &gt; 12 hours (puppies can't fast)</li>
+<li>Lethargy, wobbly walk, gums pale or blue</li>
+<li>Trembling, seizure, collapse (hypoglycemia — rub Nutri-Cal/honey on gums + rush to vet)</li>
+<li>Swollen belly, hard to touch</li>
+<li>Trouble breathing, blue tongue</li>
+<li>Eats anything from the toxic list</li>
+<li>Hit by a fall, limping, yelping</li>
+<li>Bee sting or face swelling</li>
+<li>Temp above 39.5°C or below 37.5°C</li>
+</ul>
+<h3>Save these numbers in your phone</h3>
+<ul>
+<li>Primary vet: __________</li>
+<li>24×7 emergency vet (Navi Mumbai/Mumbai): __________</li>
+<li>DCC Animal Hospital (Mumbai) — 24×7</li>
+<li>CGS Hospital Juhu</li>
+<li>Wiggles vet on call (app)</li>
+<li>Pet ambulance: World For All / PAWS Mumbai</li>
+<li>ASPCA Poison Helpline: +1-888-426-4435 (international, but they help)</li>
+</ul>
+</section>
+
+<section id="milestones">
+<h2>22. Growth Milestones</h2>
+<table>
+<tr><th>Age</th><th>Weight</th><th>What's happening</th></tr>
+<tr><td>8 weeks</td><td>0.7–1.2 kg</td><td>Coming home. Sleeping a lot. Tiny bladder.</td></tr>
+<tr><td>12 weeks</td><td>1–1.5 kg</td><td>Vaccinations complete soon. Socialisation peak.</td></tr>
+<tr><td>16 weeks</td><td>1.3–1.8 kg</td><td>First outdoor walks. Teeth start falling out.</td></tr>
+<tr><td>4–6 months</td><td>1.5–2 kg</td><td>Adolescent. Tests boundaries. Stay consistent.</td></tr>
+<tr><td>6 months</td><td>1.8–2.5 kg</td><td>Neuter/spay conversation with vet (toy breeds: usually wait till 9–12 months)</td></tr>
+<tr><td>9–12 months</td><td>2–3 kg</td><td>Switch to adult food. Adult coat coming in (extra matting!)</td></tr>
+<tr><td>1 year</td><td>2.5–3.5 kg</td><td>Adult. Birthday party 🎂</td></tr>
+<tr><td>2 years</td><td>—</td><td>Full mental maturity</td></tr>
+</table>
+</section>
+
+<section id="mumbai">
+<h2>23. Mumbai / Navi Mumbai Specific Tips</h2>
+<ul>
+<li><strong>Heat:</strong> April–June, never walk on tar after 9 am. Burns paw pads in 30 sec. Walk 6 am or 8 pm. Carry water.</li>
+<li><strong>Monsoon:</strong> Raincoat + paw wipe ritual + dry the ear flaps. Fungal infections explode. Keep him fully dry.</li>
+<li><strong>Society dogs:</strong> Ask before letting him meet any street/community dog — most aren't vaccinated. Friendly ones can still carry parvo.</li>
+<li><strong>Lift etiquette:</strong> Carry him in the lift. Many societies require it. Avoid peak times.</li>
+<li><strong>Building rules:</strong> Check society bye-laws. India's AWBI has clear rules — societies can't ban pets. Know your rights but stay neighbourly.</li>
+<li><strong>Pet shops to know:</strong> Heads Up For Tails (Powai, Bandra), Just Dogs, Dogsee, online — Supertails &amp; Headsupfortails.com deliver to Panvel.</li>
+<li><strong>Boarding (when you travel):</strong> Critterscove, Happy Tails, or in-home pet sitters via Pawspace. Visit before booking.</li>
+<li><strong>Microchip + register</strong> on India Pet Tag or local registry.</li>
+</ul>
+</section>
+
+<section id="mindset">
+<h2>24. Dad Mindset</h2>
+<p>Anxiety is the tax of love. You're feeling it because you already care. Some things to internalise:</p>
+<ul>
+<li><strong>You will make mistakes.</strong> He'll survive them. Dogs are forgiving. Consistency over perfection.</li>
+<li><strong>Slow is fast.</strong> Every shortcut you take in week 1 costs you a month in week 8. Rest, routine, repetition.</li>
+<li><strong>He mirrors your energy.</strong> If you panic, he panics. Breathe slow, move slow, talk low.</li>
+<li><strong>Don't compare to Instagram.</strong> Their puppy isn't sitting prettily at 10 weeks. They cut 47 takes.</li>
+<li><strong>One trainer, one vet, one food, one routine.</strong> Don't switch every week because of conflicting advice on Facebook.</li>
+<li><strong>Take 30 min for yourself daily.</strong> Burnt-out dads make snappy dads.</li>
+<li><strong>The puppy blues at week 2 are real and they pass.</strong></li>
+<li><strong>By month 6 he'll feel like he was always there.</strong></li>
+</ul>
+<div class="callout">Pick a name and stick to it — switching between Mocha and Milo for weeks confuses a puppy. Decide tonight. (For the record: Mocha suits a brown poodle; Milo suits an apricot or cream one. Both are great.)</div>
+</section>
+
+<section id="faq">
+<h2>25. FAQ — quickfire</h2>
+<details><summary>Can he sleep in our bed?</summary>Not in the first 2–3 months. Risk of falling, suffocation, and reinforcing separation anxiety. After 6 months and reliable potty training, it's your call.</details>
+<details><summary>When is the first walk outside?</summary>10–14 days after the 3rd DHPPi+L booster, around week 16. Carry him before that for socialisation.</details>
+<details><summary>Should I neuter him?</summary>Discuss with vet. Toy breeds: typically wait till 9–12 months for skeletal maturity. Reduces marking, roaming, prostate issues.</details>
+<details><summary>How long can he be alone?</summary>Week 1: max 30–60 min. 3 months: 2–3 hrs. 6 months: 4 hrs. Adult: 5 hrs max. Get a camera.</details>
+<details><summary>Is home food OK?</summary>Not as a sole diet without a veterinary nutritionist designing it. Toy breed puppies need precisely balanced calcium, phosphorus and DHA — nearly impossible to nail at home. Stick to a complete kibble + tiny home-food toppers.</details>
+<details><summary>How often to bathe?</summary>Every 3–4 weeks at home + monthly pro grooming. Over-bathing strips coat oils.</details>
+<details><summary>Will he be hypoallergenic?</summary>Low-shedding, low-dander — yes. Truly allergen-free — no such dog exists.</details>
+<details><summary>Will he get along with kids/other dogs?</summary>Yes, with careful introduction. Kids must be taught to be gentle — toy poodles break easily.</details>
+<details><summary>Can he do AC the whole day?</summary>Yes, 22–26°C is perfect for him. Don't blast direct cold air on him. Mumbai humidity without AC = misery for a poodle coat.</details>
+<details><summary>What if he won't stop crying at night?</summary>Closer to your bed, ticking clock + warm bottle, last potty break at midnight, set alarm at 3 am. It improves in 5–7 nights.</details>
+<details><summary>Insurance?</summary>Worth considering — Vetina, Bajaj Allianz, Pawtect. Toy breeds have ortho &amp; dental risks that get expensive.</details>
+</section>
+
+<section>
+<h2>🎉 You're Ready</h2>
+<p>You've read this. That alone puts you ahead of 90% of first-time dog parents. Print sections 11, 20, and 21. Save the vet number. Take a deep breath. In 48 hours a tiny brown ball of curly hair is going to change your life.</p>
+<p>Be patient with him. Be patient with yourself. Welcome to the club, dad.</p>
+<p style="text-align:center;font-size:2rem">🐩❤️</p>
+</section>
+
+</main>
+</div>
+<footer>Built for Aman · April 2026 · One-page handbook, open in any browser, host anywhere.</footer>
+</body>
+</html>
